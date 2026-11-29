@@ -195,7 +195,9 @@ begin
 
   irstring.psa:=tbl.beginiterate(irstring.ir1);
   if irstring.psa<>nil then
-    irstring.pstr:=irstring.psa.beginiterate(irstring.ir2);
+    irstring.pstr:=irstring.psa.beginiterate(irstring.ir2)
+  else
+    irstring.pstr:=nil;
   gotoNext(tbl,irstring,false,true);
 
 

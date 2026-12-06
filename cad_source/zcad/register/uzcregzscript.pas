@@ -381,6 +381,7 @@ begin
   if utd<>nil then begin
     ptsu^.SetTypeDesk2(utd,['value','format'],[FNProgram]);
     registerRecTypeDescriptorOverrider(utd,@CalculatedStringDescriptor);
+    utd.pSuperTypeDeskriptor:=@CalculatedStringDescriptor;
   end;
   ptsu^.RegisterType(TypeInfo(PTCalculatedString),'PTCalculatedString');
 

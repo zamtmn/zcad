@@ -22,7 +22,7 @@ unit uzcDrawingManipulator;
 interface
 
 uses
-  uzeutils,LCLProc,uzepalette,uzeentityfactory,
+  uzeutils,uzeentityfactory,
   uzgldrawcontext,uzcdrawing,uzestyleslinetypes,uzcsysvars,uzestyleslayers,
   SysUtils,uzeTypes,uzsbVarmanDef,uzeconsts,
   UGDBVisibleOpenArray,uzeentgenericsubentry,uzeentity,uzegeometrytypes,

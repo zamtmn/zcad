@@ -434,7 +434,7 @@ begin
     IODXFContext.LocalEntityFlags:=IODXFContext.LocalEntityFlags or
       CLEFNotNeedSaveTemplate;
   end;
-  s:=StringReplace(s,#10,'\P',[rfReplaceAll]);
+  s:=SanityTxtForDXF(s);
   dxfStringout(outStream,1,z2dxftext(s),IODXFContext.Header);
 
   dxfStringWithoutEncodeOut(outStream,100,'AcDbText');

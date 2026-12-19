@@ -179,6 +179,7 @@ function ZCCodePageOrDefault(ZCCP:TZCCodePage):TZCCodePage;
 function ZCDxfVer2ACVer(AZCVer:TZCDxfVersion):integer;
 function ZCDxfVer2DXF_ACVer(AZCVer:TZCDxfVersion):TACDWGVer;
 function DecorateTxtForDXF(ATxt:TDXFEntsInternalStringType;var IODXFContext:TIODXFSaveContext):TDXFEntsInternalStringType;
+function SanityTxtForDXF(s:string):string;
 
 implementation
 
@@ -186,6 +187,14 @@ function DecorateTxtForDXF(ATxt:TDXFEntsInternalStringType;var IODXFContext:TIOD
 begin
   result:=StringReplace(ATxt,#$200B,'\U+200B',[rfReplaceAll]);
 end;
+
+function SanityTxtForDXF(s:string):string;
+begin
+  Result:=StringReplace(s,#13#10,'\P',[rfReplaceAll]);
+  Result:=StringReplace(Result,#10,'\P',[rfReplaceAll]);
+  Result:=StringReplace(Result,#13,'\P',[rfReplaceAll]);
+end;
+
 
 function ZCDxfVer2ACVer(AZCVer:TZCDxfVersion):integer;
 begin

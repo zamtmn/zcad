@@ -791,7 +791,7 @@ begin
     IODXFContext.LocalEntityFlags:=IODXFContext.LocalEntityFlags or CLEFNotNeedSaveTemplate;
   end;
   //убираем переносы строки, они портят dxf
-  s:=StringReplace(s,#10,'\P',[rfReplaceAll]);
+  s:=SanityTxtForDXF(s);
   s:=dxfEnCodeString(s,IODXFContext.Header);
   if length(s)<maxdxfmtextlen then begin
     dxfStringWithoutEncodeOut(outStream,1,z2dxfmtext(s,ul));

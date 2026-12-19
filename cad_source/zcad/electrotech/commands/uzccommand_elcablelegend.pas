@@ -155,7 +155,10 @@ begin
 
           pstartsegmentvarext:=pv^.StartSegment^.GetExtension<TVariablesExtender>;
           pvd:=pstartsegmentvarext.entityunit.FindVariable('DB_link');
-          CableMaterial:=pstring(pvd^.Data.Addr.Instance)^;
+          if pvd<>nil then
+            CableMaterial:=pvd^.GetValueAsString
+          else
+            CableMaterial:='';
 
           eq:=DWGDBUnit.FindVariable(CableMaterial);
           if eq<>nil then begin

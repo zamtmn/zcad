@@ -52,6 +52,7 @@ var
   fs:TFileStream;
   encoding:TEncoding;
   bytes:TBytes;
+  line2csv:TDXFEntsInternalStringType;
 begin
   fs:=TFileStream.Create(UTF8ToSys(AFileName),fmCreate or fmOpenWrite);
   sb:=TDXFEntsInternalStringBuilder.Create;
@@ -69,7 +70,10 @@ begin
           repeat
             if (irCol.itc>0)or(sb.Length>0) then
               sb.Append(';');
-            sb.Append(pstr^);
+            line2csv:=StringReplace(pstr^,#8203,'',[rfReplaceAll]);
+            if pos(';',line2csv)>0 then
+              line2csv:='"'+line2csv+'"';
+            sb.Append(line2csv);
             pstr:=PLine.iterate(irCol);
           until pstr=nil;
         if sb.Length>0 then

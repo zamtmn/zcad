@@ -381,9 +381,10 @@ begin
   Getmem(Pointer(tpo),sizeof(GDBObjCurve));
   tpo^.init(bp.ListPos.owner,vp.Layer,vp.LineWeight);
   CopyExtensionsTo(tpo^);
-  p:=vertexarrayinocs.GetParrayAsPointer;
-  for i:=0 to VertexArrayInWCS.Count-1 do begin
-    tpo^.vertexarrayinocs.PushBackData(p^);
+  tpo^.VertexArrayInOCS.SetSize(VertexArrayInOCS.Count);
+  p:=VertexArrayInOCS.GetParrayAsPointer;
+  for i:=0 to VertexArrayInOCS.Count-1 do begin
+    tpo^.VertexArrayInOCS.PushBackData(p^);
     Inc(p);
   end;
   Result:=tpo;

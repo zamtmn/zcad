@@ -74,7 +74,7 @@ uses
 
  {$IFDEF WINDOWS}
   uMetaDarkStyle,uDarkStyleSchemes,uDarkStyleSchemesAdditional,
-  uDarkStyleSchemesLoader,
+  uDarkStyleSchemesLoader,uDarkStyleParams,
  {$ENDIF}
 
   UUnitManager,
@@ -362,6 +362,9 @@ var
   lpsh:TLPSHandle;
   i:integer;
   scrfile:string;
+{$IFDEF WINDOWS}
+  dsc:TDSColors;
+{$ENDIF}
 
 {$R *.res}
 
@@ -389,8 +392,11 @@ begin
     {$IF DEFINED(MSWINDOWS)}
     //применение цветоыой схемы
     LoadLResources;
+    dsc:=GetScheme(SysVar.INTF.INTF_ColorScheme^);
+    dsc.DrawControl.BorderStyleOverride:=true;
+    dsc.DrawControl.ControlBorderStyle:=cbrsNone;
     if SysVar.INTF.INTF_ColorScheme<>nil then
-      ApplyMetaDarkStyle(GetScheme(SysVar.INTF.INTF_ColorScheme^));
+      ApplyMetaDarkStyle(dsc);
     {$ENDIF}
 
     //создание окна программы

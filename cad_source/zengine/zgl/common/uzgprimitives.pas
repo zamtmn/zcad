@@ -56,10 +56,13 @@ ZGLOptimizerData=record
                                                      symplify:boolean;
                                                      ignoreTo,ignoreFrom,nextprimitive:TArrayIndex;
                                                end;
-TEntIndexesData=record
-                                                    GeomIndexMin,GeomIndexMax:Integer;
-                                                    IndexsIndexMin,IndexsIndexMax:Integer;
-                                              end;
+  TEntIndexesData=record
+    GeomIndexMin,
+    GeomIndexMax,
+    IndexsIndexMin,
+    IndexsIndexMax:Integer;
+    procedure Init;inline;
+  end;
 TEntIndexesOffsetData=record
                                                     GeomIndexOffset:Integer;
                                                     IndexsIndexOffset:Integer;
@@ -185,7 +188,14 @@ TLLPolyLine= object(TLLPrimitive)
         end;
 
 implementation
-uses uzglvectorobject{,uzcdrawings,uzecamera};
+uses uzglvectorobject;
+procedure TEntIndexesData.Init;
+begin
+  GeomIndexMin:=-1;
+  GeomIndexMax:=-1;
+  IndexsIndexMin:=-1;
+  IndexsIndexMax:=-1;
+end;
 constructor TGAndPIndexs.CreateRec(AGI,API:TArrayIndex;At:Double);
 begin
   GIndex:=AGI;
@@ -205,10 +215,7 @@ begin
 end;
 procedure TLLPrimitive.getEntIndexs(var GeomData:ZGLGeomData;out eid:TEntIndexesData);
 begin
-     eid.GeomIndexMin:=-1;
-     eid.GeomIndexMax:=-1;
-     eid.IndexsIndexMax:=-1;
-     eid.IndexsIndexMax:=-1;
+  eid.Init;
 end;
 procedure TLLPrimitive.CorrectIndexes(const offset:TEntIndexesOffsetData);
 begin
@@ -359,10 +366,7 @@ begin
      end
      else
      begin
-       eid.GeomIndexMin:=-1;
-       eid.GeomIndexMax:=-1;
-       eid.IndexsIndexMin:=-1;
-       eid.IndexsIndexMax:=-1;
+       eid.Init;
      end;
 end;
 procedure TLLTriangleStrip.CorrectIndexes(const offset:TEntIndexesOffsetData);

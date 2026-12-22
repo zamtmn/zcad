@@ -199,10 +199,7 @@ begin
      result.LLPrimitivesStartIndex:=LLPStartIndex;
      PLLPrimitive:=pointer(LLprimitives.getDataMutable(LLPStartIndex));
      result.LLPrimitivesDataSize:=0;
-     result.EID.GeomIndexMin:=-1;
-     result.EID.GeomIndexMax:=-1;
-     result.EID.IndexsIndexMin:=-1;
-     result.EID.IndexsIndexMax:=-1;
+     result.EID.Init;
      for i:=1 to LLPCount do
      begin
           CurrLLPrimitiveSize:=LLprimitives.Align(PLLPrimitive.getPrimitiveSize);

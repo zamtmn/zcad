@@ -395,6 +395,7 @@ begin
     dsc:=GetScheme(SysVar.INTF.INTF_ColorScheme^);
     dsc.DrawControl.BorderStyleOverride:=true;
     dsc.DrawControl.ControlBorderStyle:=cbrsNone;
+    dsc.DrawControl.ControlBorders[cbkComboBox]:=cbrsOriginal;
     if SysVar.INTF.INTF_ColorScheme<>nil then
       ApplyMetaDarkStyle(dsc);
     {$ENDIF}

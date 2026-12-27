@@ -118,6 +118,8 @@
     <Menu Name="Service">
 	  <IFONE Conditions="ActiveDrawing">
         <Action Name="ACN_SPELLCHECK"/>
+		<Action Name="ACN_SHOW_SPELLCHECKER"/>
+		<Action Name="ACN_SHOW_SPELLUSERDICT"/>
 	    <Separator/>
 	  </IFONE>		
 	  <IFONE Conditions="DebugUI">

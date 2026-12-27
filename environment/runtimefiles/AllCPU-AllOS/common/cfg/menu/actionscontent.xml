@@ -42,6 +42,8 @@
       <ZAction Name="ACN_SHOW_NAVIGATORRISERS" Command="Show(NavigatorRisers)" Img="#NR" Caption="Navigator(Risers)"/>
       <ZAction Name="ACN_SHOW_NAVIGATORCABLES" Command="Show(NavigatorCables)" Img="#NC" Caption="Navigator(Cables)"/>
       <ZAction Name="ACN_SHOW_NAVIGATORENTITIES" Command="Show(NavigatorEntities)" Img="#NV" Caption="Navigator(Entities)"/>
+	  <ZAction Name="ACN_SHOW_SPELLCHECKER" Command="Show(uzvfspellchecker)" Img="#SC" Caption="SpellChecker"/>
+	  <ZAction Name="ACN_SHOW_SPELLUSERDICT" Command="SpellUserDict" Img="#SUD" Caption="Spell User Dictionary"/>
       <ZAction Name="ACN_SAVELAYOUT" Command="SaveLayout" Img="#SLay" Caption="Save window layout as default"/>
       <ZAction Name="ACN_DOCKOPT" Command="DockingOptions" Img="#DO" Caption="Setting..."/>
       <ZAction Name="ACN_TEXTWINDOW" Command="TextWindow" Img="#TW" Caption="View text window" ShortCut="F2"/>

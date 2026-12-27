@@ -333,21 +333,22 @@ end;
 
 function ListViewDrawSubItem(State: TCustomDrawState;canvas:tcanvas;Item: TListItem;SubItem: Integer): TRect;
 begin
-     {$IF not (defined(LCLQt) or defined(LCLQt5))}
-     if (cdsSelected in state) {or (cdsFocused in state)}{or Item.Selected} then
-     {if (cdsSelected in state) or (cdsGrayed in state) or (cdsDisabled in state)
+  (*
+ {$IF not (defined(LCLQt) or defined(LCLQt5))}
+  if (cdsSelected in state) {or (cdsFocused in state)}{or Item.Selected} then {if (cdsSelected in state) or (cdsGrayed in state) or (cdsDisabled in state)
      or (cdsChecked in state) or (cdsFocused in state) or (cdsDefault in state)
      or (cdsHot in state) or (cdsMarked in state) or (cdsIndeterminate in state)then}
-     begin
-     canvas.Brush.Color:=clHighlight;
-     canvas.Font.Color:=clHighlightText;
-     end;
-     {$IFNDEF LCLGTK2}
-     result := Item.DisplayRectSubItem( SubItem,drBounds);
-     canvas.FillRect(result);
-     {$ENDIF}
-     {$ENDIF}
-     result := Item.DisplayRectSubItem( SubItem,drBounds);
+  begin
+    //canvas.Brush.Color:=clHighlight;
+    //canvas.Font.Color:=clHighlightText;
+  end;
+ {$IFNDEF LCLGTK2}
+  Result:=Item.DisplayRectSubItem(SubItem,drBounds);
+  //canvas.FillRect(result);
+ {$ENDIF}
+ {$ENDIF}
+  *)
+  Result:=Item.DisplayRectSubItem(SubItem,drBounds);
 end;
 
 

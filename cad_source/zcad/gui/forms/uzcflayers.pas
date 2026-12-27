@@ -231,46 +231,44 @@ begin
      end;
 end;
 {layer color handle procedures}
-procedure TLayersForm.ColorSubitemDraw(aCanvas:TCanvas; Item: TListItem; SubItem:Integer; State: TCustomDrawState);
-var
-   colorindex:integer;
-   s:string;
-   y:integer;
-   textrect:TRect;
-   ARect: TRect;
-   ts:TTextStyle;
+procedure TLayersForm.ColorSubitemDraw(aCanvas:TCanvas;Item:TListItem;SubItem:integer;State:TCustomDrawState);
 const
-     cellsize=13;
-     textoffset=cellsize+5;
+  cellsize=13;
+  textoffset=cellsize+5;
+var
+  colorindex:integer;
+  s:string;
+  y:integer;
+  textrect:TRect;
+  ARect:TRect;
+  //ts:TTextStyle;
 begin
   colorIndex:=PGDBLayerProp(Item.Data)^.color;
   s:=GetColorNameFromIndex(colorindex);
 
   ARect:=ListViewDrawSubItem(state,aCanvas,Item,SubItem);
 
-  textrect := Item.DisplayRectSubItem( SubItem,drLabel);
-  ts := aCanvas.TextStyle;
-  ts.Layout := tlCenter;
-  if colorindex in [1..255] then
-   begin
-        textrect.Left:=textrect.Left+textoffset;
-        aCanvas.TextRect(textrect,textrect.Left,0,s,ts);
-        if colorindex in [1..255] then
-         begin
-           aCanvas.Brush.Color:=RGBToColor(palette[colorindex].RGB.r,palette[colorindex].RGB.g,palette[colorindex].RGB.b);
-         end
-        else
-         aCanvas.Brush.Color:=clWhite;
-        y:=(ARect.Top+ARect.Bottom-cellsize)div 2;
-        aCanvas.Rectangle(ARect.Left,y,ARect.Left+cellsize,y+cellsize);
-        if colorindex=7 then
-         begin
-           aCanvas.Brush.Color:=clBlack;
-           aCanvas.Polygon([point(ARect.Left,y),point(ARect.Left+cellsize-1,y),point(ARect.Left+cellsize-1,y+cellsize-1)]);
-         end
-   end
-  else
-   DrawText(aCanvas.Handle,@s[1],length(s),textrect,DT_LEFT or DT_SINGLELINE or DT_VCENTER);
+  textrect:=Item.DisplayRectSubItem(SubItem,drLabel);
+  {ts:=aCanvas.TextStyle;
+  ts.Layout:=tlCenter;
+  aCanvas.TextStyle:=ts;}
+  if colorindex in [1..255] then begin
+    textrect.Left:=textrect.Left+textoffset;
+    //DrawText(aCanvas.Handle,@s[1],length(s),textrect,DT_LEFT or DT_SINGLELINE or DT_VCENTER or DT_END_ELLIPSIS);
+    aCanvas.TextRect(textrect,textrect.Left,0,s{,ts});
+    if colorindex in [1..255] then begin
+      aCanvas.Brush.Color:=RGBToColor(palette[colorindex].RGB.r,palette[colorindex].RGB.g,palette[colorindex].RGB.b);
+    end else
+      aCanvas.Brush.Color:=clWhite;
+    y:=(ARect.Top+ARect.Bottom-cellsize)div 2;
+    aCanvas.Rectangle(ARect.Left,y,ARect.Left+cellsize,y+cellsize);
+    if colorindex=7 then begin
+      aCanvas.Brush.Color:=clBlack;
+      aCanvas.Polygon([point(ARect.Left,y),point(ARect.Left+cellsize-1,y),point(ARect.Left+cellsize-1,y+cellsize-1)]);
+    end;
+  end else
+    aCanvas.TextRect(textrect,textrect.Left,0,s{,ts});
+    //DrawText(aCanvas.Handle,@s[1],length(s),textrect,DT_LEFT or DT_SINGLELINE or DT_VCENTER or DT_END_ELLIPSIS);
 end;
 function TLayersForm.GetColorName(Item: TListItem):string;
 begin

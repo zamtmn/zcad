@@ -56,13 +56,14 @@ type
     MouseDownSubItem:Integer;
     DoubleClick:Boolean;
     ignoremousedown:boolean;
-    function CustomDrawSubItem(AItem: TListItem; ASubItem: Integer; AState: TCustomDrawState; AStage: TCustomDrawStage): Boolean; override;
-    procedure MouseDown(Button: TMouseButton; Shift:TShiftState; X,Y:Integer); override;
-    procedure MouseUp(Button: TMouseButton; Shift:TShiftState; X,Y:Integer); override;
-    procedure DummyOnCDSubItem(Sender: TCustomListView; Item: TListItem;
-                               SubItem: Integer; State: TCustomDrawState; var DefaultDraw: Boolean);
-    procedure DoOnResize; override;
-    procedure DoSelectItem(AItem: TListItem; ASelected: Boolean); override;
+    function CustomDrawSubItem(AItem:TListItem;ASubItem:Integer;AState:TCustomDrawState;
+      AStage:TCustomDrawStage):Boolean;override;
+    procedure MouseDown(Button:TMouseButton;Shift:TShiftState;X,Y:Integer);override;
+    procedure MouseUp(Button:TMouseButton;Shift:TShiftState;X,Y:Integer);override;
+    procedure DummyOnCDSubItem(Sender:TCustomListView;Item:TListItem;SubItem:Integer;
+      State:TCustomDrawState;var DefaultDraw:Boolean);
+    procedure DoOnResize;override;
+    procedure DoSelectItem(AItem:TListItem;ASelected:Boolean);override;
   public
     { Public declarations }
     SubItems:TSubItemRecArray;
@@ -312,42 +313,48 @@ begin
      ignoremousedown:=false;
 end;
 
-function TZListView.CustomDrawSubItem(AItem: TListItem; ASubItem: Integer; AState: TCustomDrawState; AStage: TCustomDrawStage): Boolean;
+function TZListView.CustomDrawSubItem(AItem:TListItem;ASubItem:integer;AState:TCustomDrawState;AStage:TCustomDrawStage):boolean;
 var
-   PSubItemRec:PTSubItemRec;
-   ARect: TRect;
+  PSubItemRec:PTSubItemRec;
+  ARect:TRect;
+  TextStyleSave,ts:TTextStyle;
 begin
-     result:=inherited;
-     if result then
-     begin
-          if (length(SubItems)>0)and(length(SubItems)>=ASubItem) then
-          begin
-            PSubItemRec:=@SubItems[ASubItem-1];
-            if assigned(PSubItemRec)then
-            begin
-              if assigned(PSubItemRec^.OnDraw) then
-                begin
-                  PSubItemRec^.OnDraw(canvas,Aitem,ASubItem,AState);
-                  result:=false;
-                end;
-              if assigned(PSubItemRec^.IsOn) then
-                begin
-                  ARect:=ListViewDrawSubItem(AState,canvas,AItem,ASubItem);
-                  if PSubItemRec^.IsOn(Aitem) then
-                    begin
-                      if PSubItemRec^.OnImageIndex>=0 then
-                        SmallImages.Draw(Canvas,ARect.Left+(ARect.Right-ARect.Left)div 2-8,ARect.Top,PSubItemRec^.OnImageIndex,gdeNormal)
-                    end
-                  else
-                    begin
-                      if PSubItemRec^.OffImageIndex>=0 then
-                        SmallImages.Draw(Canvas,ARect.Left+(ARect.Right-ARect.Left)div 2-8,ARect.Top,PSubItemRec^.OffImageIndex,gdeNormal);
-                    end;
-                  result:=false;
-                end;
-            end;
+  Result:=inherited;
+  if Result then begin
+    if (length(SubItems)>0)and(length(SubItems)>=ASubItem) then begin
+      PSubItemRec:=@SubItems[ASubItem-1];
+      if assigned(PSubItemRec) then begin
+        if assigned(PSubItemRec^.OnDraw) then begin
+          TextStyleSave:=canvas.TextStyle;
+          ts:=TextStyleSave;
+          ts.SingleLine:=True;
+          ts.EndEllipsis:=True;
+          ts.Wordbreak:=False;
+          ts.Layout:=tlCenter;
+          ts.Alignment:=taLeftJustify;
+          canvas.TextStyle:=ts;
+          PSubItemRec^.OnDraw(canvas,Aitem,ASubItem,AState);
+          Result:=False;
+          canvas.TextStyle:=TextStyleSave;
+        end;
+        if assigned(PSubItemRec^.IsOn) then begin
+          ARect:=ListViewDrawSubItem(AState,canvas,AItem,ASubItem);
+          if PSubItemRec^.IsOn(Aitem) then begin
+            if PSubItemRec^.OnImageIndex>=0 then
+              SmallImages.Draw(Canvas,ARect.Left+(ARect.Right-ARect.Left)div 2-SmallImages.Width div
+                2,ARect.Top+SmallImages.Height div 2,
+                PSubItemRec^.OnImageIndex);
+          end else begin
+            if PSubItemRec^.OffImageIndex>=0 then
+              SmallImages.Draw(Canvas,ARect.Left+(ARect.Right-ARect.Left)div 2-SmallImages.Width div
+                2,ARect.Top+SmallImages.Height div 2,
+                PSubItemRec^.OffImageIndex);
           end;
-     end;
+          Result:=False;
+        end;
+      end;
+    end;
+  end;
 end;
 
 procedure Register;
